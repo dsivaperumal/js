@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!--FireBase SDK-->
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+</head>
+<body>
+
+    <!-- for frontend    simple login page how to get the data form user and validate it -->
+     <div class="2xl:container mx-auto">                                                               
+        <div class="w-[90%] mx-auto flex justify-center items-center h-screen">
+            <div class="flex flex-col items-center gap-5 shadow py-5 px-10">
+                <h1 class=" font-bold ">LogIn</h1>
+                
+
+                <div >
+                    <form class="flex flex-col gap-4" id="form">
+                        <label for="email">Email:</label>
+                        <input type="text" id="email" class="border border-black rounded-lg px-2 pr-20 py-2 " placeholder="Enter your Password..." >
+                        <p class="text-red-600 text-sm"  id="emailError"></p>
+
+
+                        <label for="pass">Password:</label>
+                        <input type="text" id="pass" class="border border-black rounded-lg px-2 pr-20 py-2 " placeholder="Enter your Password..." >
+                        <p class="text-red-600 text-sm" id="passError"></p>
+
+
+                        <div class=" flex flex-col  py-5">
+                            <button id="button" class="border rounded-lg border-green-400 bg-green-700 text-white  py-2 text-center hover:bg-green-600 hover:text-black " >Submit</button>
+
+                        </div>
+                        <!-- <button class="border rounded-lg border-green-400 bg-green-700 text-white  py-2 text-center hover:bg-green-600 hover:text-black " >Submit</button> -->
+                    </form>
+                    
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+
+    <script>
+        var form =document.getElementById("form");
+        var email =document.getElementById("email");
+        var pass =document.getElementById("pass");
+        var emailError =document.getElementById("emailError");
+        var passError =document.getElementById("passError");
+
+      
+        
+        form.addEventListener("submit" ,(e)=>{
+            e.preventDefault();                                  // 1. to prevent the data because of rerender issue in form (default  behaviour)
+            // console.log(email.value);
+            // console.log(pass.value);                         // 2.fetching the value using getter --> .value
+            const valid =advValidation(email.value , pass.value);
+
+            if(valid){
+                            saveData(email.value , pass.value);
+                            console.log("Data sent to the DB");
+                            
+
+            }
+            
+        });
+
+    const saveData =(email,pass)=>{      // these are all tasks so , i put inside into a function called saveData
+
+                const firebaseConfig = {
+  apiKey: "AIzaSyDqT2QCTeEukENgDRNbo_yFHMOpon_d6u0",
+  authDomain: "js-sp-4fc97.firebaseapp.com",
+  databaseURL: "https://js-sp-4fc97-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "js-sp-4fc97",
+  storageBucket: "js-sp-4fc97.firebasestorage.app",
+  messagingSenderId: "759537262568",
+  appId: "1:759537262568:web:4478374e08e98d47314e5d"
+};
+
+       // Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database().ref("ReqForm");
+
+db.push({
+  
+  email: email,
+  password : pass
+});
+    }
+
+
+
+          
+
+                                                               //3 . for validation
+        const advValidation=(email,pass) =>{
+          const emailReg=/^\S+@\S+\.\S+$/;
+          const passReg=/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/;
+
+
+        //  let checkingEmail=false;
+        //  let checkingPass=false;
+
+
+         var isvalid=true; //for 1st.validation and to store the db
+
+        if(email.match(emailReg)){
+            console.log(" email valid");
+            emailError.textContent="";
+            //checkingEmail=true;
+            
+        }
+        else{
+            console.log("invalid");
+            //emailError.textContent="Email is incorrect";
+            alert("Email is incorrect Try Again!!");
+            isvalid=false;
+        }
+
+        if(pass.match(passReg)){
+            console.log(" Password valid");
+            //checkingPass=true;
+            
+        }else{
+            console.log("invalid");
+            //passError.textContent="Password is incorrect";
+            alert("Password is incorrect Try Again!!");
+            isvalid=false;
+
+            
+        }
+        
+
+        // if(checkingEmail && checkingPass){
+        //     alert("Login Successful!!! Enjoy......🎉");
+        // }
+
+        return  isvalid;
+        };
+        
+         
+
+
+
+
+    </script>
+</body>
+</html>

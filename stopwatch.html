@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="2xl:container mx-auto">
+        <div class="w-[90%] mx-auto flex justify-center items-center h-screen">
+            <div class="flex flex-col items-center gap-5">
+                <h1 class=" font-bold text-[49px]" id="count">0</h1>
+           
+            
+        
+        <div class="flex items-center gap-5">
+            <button class="py-2 px-6 rounded text-white bg-green-700"  id="start">Start</button>
+            <button class="py-2 px-6 rounded text-white bg-red-700" id="stop">Stop</button> 
+            <button class="py-2 px-6 rounded text-white bg-blue-700"  id="timer">Timer</button>
+        </div>
+         </div>
+        </div>
+    </div>
+
+
+
+
+</body>
+<script>
+        var count=document.getElementById("count");
+        var start=document.getElementById("start");
+        var stop=document.getElementById("stop");
+        var timer=document.getElementById("timer");
+        var setI;
+
+        start.addEventListener("click",()=>{
+            setI = setInterval(()=>{
+                count.textContent=parseInt(count.textContent) + 1;
+            },1000);
+            
+        });
+
+        stop.addEventListener("click",()=>{
+                     clearInterval(setI);
+        });
+
+
+        timer.addEventListener("click",()=>{
+              setTimeout(()=>{
+                alert("Time Over");
+                clearInterval(setI);
+              },5000);
+            });
+        
+</script>
+</html>

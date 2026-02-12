@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Practice</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body>
+    <div class="text-center font-bold">
+        <h1>Counter</h1>
+        <p id="count" class="m-3" >0</p>
+    </div>
+
+    <div class="text-center font-bold">
+        <button class="rounded-full p-2 border border-sky-500 hover:bg-red-700" id="des">Decrease</button>
+        
+        <button class="rounded-full p-2 border border-sky-500"  id="res">Reset</button>
+        <button class="rounded-full p-2 border border-sky-500 hover:bg-green-700" id="inc">Increase</button>
+    </div>
+
+<script>
+
+  var count=document.getElementById("count");
+  var des=document.getElementById("des");
+  var res=document.getElementById("res");
+  var inc=document.getElementById("inc");
+
+
+
+
+
+
+
+  function updateColor(){
+    
+    var value = parseInt(count.textContent);
+
+
+    if(value < 0){
+         count.style.color='red';
+    }else if(value > 0){
+       count.style.color='green';
+    }else{
+count.style.color='black';
+    }
+  }
+
+ des.addEventListener("click",()=>{
+    
+    count.textContent=parseInt(count.textContent) - 1;
+    updateColor();
+  });
+
+
+
+ res.addEventListener("click",()=>{
+    count.textContent=0;
+    updateColor();
+  });
+
+   inc.addEventListener("click",()=>{
+    count.textContent=parseInt(count.textContent) + 1;
+    updateColor();
+  });
+
+
+
+</script>
+
+
+</body>
+</html>
